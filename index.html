@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/fichiers/css/style.css">
+</head>
+<body>
+
+    <!-- ================================= -->
+    <!-- ÉCRAN DE CRÉATION DU MOT DE PASSE -->
+    <!-- ================================= -->
+
+    <section id="ecran-creation" hidden>
+
+        <h2>Créer votre mot de passe</h2>
+
+        <form id="form-creation">
+
+            <label for="nouveau-mot-de-passe">
+                Nouveau mot de passe :
+            </label>
+
+            <input
+                type="password"
+                id="nouveau-mot-de-passe"
+                required
+                minlength="8"
+                autocomplete="new-password"
+            >
+
+            <label for="confirmation-mot-de-passe">
+                Confirmer le mot de passe :
+            </label>
+
+            <input
+                type="password"
+                id="confirmation-mot-de-passe"
+                required
+                minlength="8"
+                autocomplete="new-password"
+            >
+
+            <button type="submit">
+                Créer le mot de passe
+            </button>
+
+        </form>
+
+        <p id="message-creation"></p>
+
+    </section>
+
+
+    <!-- ======================== -->
+    <!-- ÉCRAN DE CONNEXION -->
+    <!-- ======================== -->
+
+    <section id="ecran-connexion" hidden>
+
+        <h2>Connexion</h2>
+
+        <form id="form-connexion">
+
+            <label for="mot-de-passe-connexion">
+                Mot de passe :
+            </label>
+
+            <input
+                type="password"
+                id="mot-de-passe-connexion"
+                required
+                autocomplete="current-password"
+            >
+
+            <button type="submit">
+                Se connecter
+            </button>
+
+        </form>
+
+        <p id="message-connexion"></p>
+
+        <p id="temps-blocage"></p>
+
+        <button type="button" id="bouton-reinitialiser">
+            Mot de passe oublié ? Réinitialiser
+        </button>
+
+    </section>
+    <div id="application-principale" hidden>
+
+        <!-- Verrouiller : efface la clé de chiffrement de la mémoire -->
+        <button type="button" id="bouton-verrouiller">Verrouiller</button>
+
+        <div id="Onglet">
+        <h1>Carnet de dépenses</h1>
+        </div>
+        <form id="form-depense">
+
+            <!-- Champ Date -->
+            <label for="date">Date :</label>
+            <input type="date" id="date" name="date" required>
+
+            <!-- Champ Montant -->
+            <label for="montant">Montant :</label>
+            <input type="number" id="montant" name="montant" min="0" required>
+
+            <!-- Champ Categorie -->
+            <label for="categorie">Categorie :</label>
+            <select id="categorie" name="categorie" required>
+                <option value="">-- Choisir --</option>
+                <option value="Alimentation">Alimentation</option>
+                <option value="Transport">Transport</option>
+                <option value="Communication">Communication</option>
+                <option value="Loisirs">Loisirs</option>
+                <option value="Autre">Autre</option>
+            </select>
+            
+            <!-- Champ supplémentaire dynamique -->
+            <div id="champ-supplementaire" hidden>
+
+                <label id="label-supplementaire" for="valeur-supplementaire">
+                    Détail :
+                </label>
+
+                <input
+                    type="text"
+                    id="valeur-supplementaire"
+                    name="detail"
+                >
+
+            </div>
+
+
+            <!-- Champ Note -->
+            <label for="note">Note :</label>
+            <input type="text" id="note" name="note" maxlength="100">     
+
+            <!-- Bouton Ajouter et Annuler-->
+            <button type="submit" id="bouton-submit">Ajouter</button>
+
+            <button type="button" id="bouton-annuler" hidden>
+                Annuler
+            </button>
+        </form>
+
+        
+        <h2>Liste des dépenses</h2>
+
+        <!-- Graphique et filtre par mois -->
+        <section class="section-graphique">
+
+            <h2>Analyse des dépenses</h2>
+
+            <label for="filtre-mois">
+                Filtrer par mois :
+            </label>
+
+            <select id="filtre-mois">
+                <option value="tous">Tous les mois</option>
+            </select>
+
+            <div class="conteneur-graphique">
+                <canvas id="graphique-depenses"></canvas>
+            </div>
+
+        </section>
+
+        <div class="actions-export">
+            <button type="button" id="bouton-export-csv">
+                Exporter en CSV
+            </button>
+
+            <button type="button" id="bouton-imprimer" onclick="window.print()">
+                Imprimer
+            </button>
+        </div>
+
+        <table id="table-depenses">
+            <thead>
+                <tr>
+                    <th>Date</th>
+                    <th>Montant (Ar)</th>
+                    <th>Catégorie</th>
+                    <th>Détail</th>
+                    <th>Note</th>
+                    <th class="action-col">Action</th>
+                </tr>
+            </thead>
+
+            <tbody id="liste-depenses">
+                <!-- Les dépenses seront ajoutées ici avec JavaScript -->
+            </tbody>
+        </table>
+
+
+        <h2>Résumé des dépenses</h2>
+
+        <!-- Total général -->
+        <div id="total-general">
+            <h3>Total général</h3>
+            <p><span id="montant-total">0</span> Ar</p>
+        </div>
+
+        <!-- Totaux par catégorie -->
+        <div id="totaux-categories">
+            <h3>Totaux par catégorie</h3>
+
+            <ul id="liste-totaux">
+                <!-- Les totaux par catégorie seront ajoutés ici avec JavaScript -->
+            </ul>
+        </div>
+    </div>
+<script src="/fichiers/lib/chart.umd.js"></script>
+<script src="/fichiers/js/app.js"></script>
+</body>
+</html>

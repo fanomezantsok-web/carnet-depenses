@@ -1,0 +1,169 @@
+body{
+    background-color: rgb(202, 239, 239);
+}
+#Onglet{text-align: center; color: black;}
+
+/* Style général du formulaire */
+#form-depense {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 400px;
+    margin: 20px auto;
+}
+
+/* Style des champs */
+#form-depense input,
+#form-depense select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+/* Style des labels */
+#form-depense label {
+    font-weight: bold;
+}
+
+/* Style du bouton */
+#form-depense button {
+    background-color: red;
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s;
+}
+
+/* Effet au survol */
+#form-depense button:hover {
+    background-color: black;
+}
+
+@media print {
+
+    /* Fond blanc et texte noir */
+    body {
+        background: white !important;
+        color: black !important;
+    }
+
+    /* Cacher le formulaire */
+    #form-depense {
+        display: none !important;
+    }
+
+    /* Cacher les boutons d'export et d'impression */
+    .actions-export {
+        display: none !important;
+    }
+
+    /* Cacher tous les boutons, notamment Modifier et Supprimer */
+    button {
+        display: none !important;
+    }
+
+    /* Cacher la colonne Action */
+    .action-col {
+        display: none !important;
+    }
+
+    /* Tableau lisible sur papier */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white !important;
+        color: black !important;
+    }
+
+    th,
+    td {
+        border: 1px solid black !important;
+        padding: 8px;
+        color: black !important;
+        background: white !important;
+    }
+
+    /* Éviter de couper une ligne du tableau entre deux pages */
+    tr {
+        page-break-inside: avoid;
+    }
+}
+
+/* Section du graphique */
+.section-graphique {
+    margin-top: 30px;
+    margin-bottom: 30px;
+}
+
+/* Filtre par mois */
+#filtre-mois {
+    padding: 8px;
+    margin-top: 10px;
+    margin-bottom: 20px;
+}
+
+/* Conteneur du graphique */
+.conteneur-graphique {
+    position: relative;
+    width: 100%;
+    max-width: 750px;
+    height: 350px;
+    margin: 20px auto;
+}
+
+/* Écrans de sécurité */
+#ecran-creation,
+#ecran-connexion {
+    max-width: 400px;
+    margin: 60px auto;
+    padding: 25px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    background: white;
+}
+
+/* Formulaires de sécurité */
+#form-creation,
+#form-connexion {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Champs de mot de passe */
+#ecran-creation input,
+#ecran-connexion input {
+    padding: 10px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+/* Messages */
+#message-creation,
+#message-connexion,
+#temps-blocage {
+    margin-top: 15px;
+    color: #d9534f;
+}
+
+/* Bouton Verrouiller (efface la clé de chiffrement de la mémoire) */
+#bouton-verrouiller {
+    display: block;
+    margin: 10px 20px 0 auto;
+    padding: 8px 14px;
+    border: none;
+    border-radius: 6px;
+    background-color: #333;
+    color: white;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#bouton-verrouiller:hover {
+    background-color: black;
+}

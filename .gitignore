@@ -1,0 +1,6 @@
+venv/
+__pycache__/
+*.pyc
+serveur/carnet.db
+serveur/sauvegardes/
+*.db
