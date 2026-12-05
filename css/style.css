@@ -1,9 +1,22 @@
-body{
-    background-color: rgb(202, 239, 239);
-}
-#Onglet{text-align: center; color: black;}
 
-/* Style général du formulaire */
+/* =========================================
+   STYLE GENERAL
+========================================= */
+
+body {
+    background: #ffef78;
+}
+
+/* Titre principal */
+#Onglet {
+    text-align: center;
+    color: black;
+}
+
+/* =========================================
+   FORMULAIRE DES DEPENSES
+========================================= */
+
 #form-depense {
     display: flex;
     flex-direction: column;
@@ -27,7 +40,7 @@ body{
     font-weight: bold;
 }
 
-/* Style du bouton */
+/* Style des boutons du formulaire */
 #form-depense button {
     background-color: red;
     color: white;
@@ -44,57 +57,10 @@ body{
     background-color: black;
 }
 
-@media print {
+/* =========================================
+   SECTION DU GRAPHIQUE
+========================================= */
 
-    /* Fond blanc et texte noir */
-    body {
-        background: white !important;
-        color: black !important;
-    }
-
-    /* Cacher le formulaire */
-    #form-depense {
-        display: none !important;
-    }
-
-    /* Cacher les boutons d'export et d'impression */
-    .actions-export {
-        display: none !important;
-    }
-
-    /* Cacher tous les boutons, notamment Modifier et Supprimer */
-    button {
-        display: none !important;
-    }
-
-    /* Cacher la colonne Action */
-    .action-col {
-        display: none !important;
-    }
-
-    /* Tableau lisible sur papier */
-    table {
-        width: 100%;
-        border-collapse: collapse;
-        background: white !important;
-        color: black !important;
-    }
-
-    th,
-    td {
-        border: 1px solid black !important;
-        padding: 8px;
-        color: black !important;
-        background: white !important;
-    }
-
-    /* Éviter de couper une ligne du tableau entre deux pages */
-    tr {
-        page-break-inside: avoid;
-    }
-}
-
-/* Section du graphique */
 .section-graphique {
     margin-top: 30px;
     margin-bottom: 30px;
@@ -116,7 +82,10 @@ body{
     margin: 20px auto;
 }
 
-/* Écrans de sécurité */
+/* =========================================
+   ECRANS DE SECURITE
+========================================= */
+
 #ecran-creation,
 #ecran-connexion {
     max-width: 400px;
@@ -124,7 +93,7 @@ body{
     padding: 25px;
     border: 1px solid #ddd;
     border-radius: 10px;
-    background: white;
+    background-color: white;
 }
 
 /* Formulaires de sécurité */
@@ -151,7 +120,10 @@ body{
     color: #d9534f;
 }
 
-/* Bouton Verrouiller (efface la clé de chiffrement de la mémoire) */
+/* =========================================
+   BOUTON VERROUILLER
+========================================= */
+
 #bouton-verrouiller {
     display: block;
     margin: 10px 20px 0 auto;
@@ -166,4 +138,128 @@ body{
 
 #bouton-verrouiller:hover {
     background-color: black;
+}
+
+/* =========================================
+   IMPRESSION ET EXPORT PDF
+========================================= */
+
+@media print {
+
+    /* Fond blanc et texte noir */
+    body {
+        background: white !important;
+        color: black !important;
+        font-family: Arial, sans-serif;
+        font-size: 11pt;
+        padding: 0;
+    }
+
+    /* Masquer le formulaire de dépenses */
+    #form-depense {
+        display: none !important;
+    }
+
+    /* Masquer le graphique, son titre et son filtre */
+    .section-graphique {
+        display: none !important;
+    }
+
+    /* Masquer les boutons d'exportation et d'impression */
+    .actions-export {
+        display: none !important;
+    }
+
+    /* Masquer tous les boutons */
+    button {
+        display: none !important;
+    }
+
+    /* Masquer la colonne Action */
+    .action-col {
+        display: none !important;
+    }
+
+    /* Titre principal */
+    #Onglet h1 {
+        font-size: 20pt;
+        text-align: center;
+        margin-bottom: 25px;
+    }
+
+    /* Titres des sections */
+    h2 {
+        color: black !important;
+        font-size: 15pt;
+        text-align: left;
+        margin-top: 20px;
+        margin-bottom: 12px;
+    }
+
+    h3 {
+        color: black !important;
+        font-size: 12pt;
+        margin-bottom: 8px;
+    }
+
+    /* Tableau des dépenses */
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background: white !important;
+        color: black !important;
+        margin-bottom: 20px;
+    }
+
+    /* En-têtes et cellules */
+    th,
+    td {
+        border: 1px solid black !important;
+        padding: 9px;
+        font-size: 10pt;
+        color: black !important;
+        background: white !important;
+    }
+
+    /* En-tête du tableau */
+    th {
+        font-weight: bold;
+        text-align: center;
+        background: #eeeeee !important;
+    }
+
+    /* Éviter de couper une ligne du tableau entre deux pages */
+    tr {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Présentation du résumé des dépenses */
+    #total-general,
+    #totaux-categories {
+        margin-top: 12px;
+        margin-bottom: 15px;
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+
+    /* Liste des totaux par catégorie */
+    #liste-totaux {
+        padding-left: 25px;
+        line-height: 1.7;
+    }
+
+    #liste-totaux li {
+        margin-bottom: 4px;
+    }
+
+}
+
+/* =========================================
+   FORMAT DE LA PAGE IMPRIMEE
+========================================= */
+
+@page {
+    size: A4;
+    margin: 2cm;
 }

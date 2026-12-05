@@ -44,19 +44,6 @@ Sous Windows, il suffit aussi de double-cliquer sur `lancer-carnet.bat` : il dé
 
 Au premier lancement, l'application demande de **créer un mot de passe**. Il n'est jamais stocké en clair et ne peut pas être récupéré en cas d'oubli : les données sont alors illisibles.
 
-## Structure du projet
-
-carnet-depenses/
-├── lancer-carnet.bat      lanceur Windows
-├── requirements.txt       dépendances Python
-├── index.html             page de l'application
-├── css/style.css          styles
-├── js/app.js              logique, sécurité, échanges avec le serveur
-├── lib/chart.umd.js       Chart.js (local)
-└── serveur/
-    ├── app.py             serveur Flask (127.0.0.1:5000)
-    └── carnet.db          base SQLite (non versionnée)
-
 
 ## Sécurité
 
